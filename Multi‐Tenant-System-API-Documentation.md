@@ -3,6 +3,17 @@
 ## Overview
 This document provides an overview and detailed description of the essential APIs for a multi-tenant system. These APIs cover the management of tenants, users, permissions, and authentication processes, following RESTful principles, secure practices, and clear error handling.
 
+## Response Schema
+
+All the standard HTTP API points return the following response:
+```
+{
+  "code": "number",
+  "message": "string",
+  "data": "object"
+}
+```
+
 ## Tenant Management APIs
 
 ### New Tenant Registration
@@ -19,11 +30,10 @@ This document provides an overview and detailed description of the essential API
 ```
 - **Response**: 
   - **Status**: `201 Created`
-  - **Body**:
+  - **Response data object**:
 ```
     {
-      "tenantId": "string",
-      "message": "Tenant created successfully."
+      "tenantId": "number"
     }
 ```
 
