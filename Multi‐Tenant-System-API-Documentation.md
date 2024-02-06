@@ -5,14 +5,16 @@ This document provides an overview and detailed description of the essential API
 
 ## Response Schema
 
-All the standard HTTP API points return the following response:
+All the standard REST API points return the following response:
 ```
 {
-  "code": "number",
-  "message": "string",
-  "data": "object"
+  "code": "number", // 0 = success, other = failed
+  "message": "string", // the message that illustrates what is wrong
+  "data": "object" // the response data, null when the request is failed
 }
 ```
+
+For gRPC requests, the response data becomes the object being returned when the request is successful. Otherwise, a gRPC runtime error will be returned.
 
 ## Tenant Management APIs
 
@@ -23,9 +25,9 @@ All the standard HTTP API points return the following response:
 - **Request Body**:
 ```
   {
-    "tenantName": "string",
+    "name": "string",
     "adminEmail": "string",
-    "businessType": "string"
+    "businessTypeId": "number"
   }
 ```
 - **Response**: 
@@ -33,44 +35,39 @@ All the standard HTTP API points return the following response:
   - **Response data object**:
 ```
     {
-      "tenantId": "number"
+      "id": "number"
     }
 ```
 
 ### Get Tenant Information
-- **Endpoint**: `/api/v1/tenants/{tenantId}`
+- **Endpoint**: `/api/v1/tenants/{id}`
 - **Method**: `GET`
 - **Description**: Provides detailed information about a specific tenant.
 - **Response**: 
   - **Status**: `200 OK`
-  - **Body**:
+  - **Response data object**:
 ```
     {
-      "tenantId": "string",
-      "tenantName": "string",
-      "createdDate": "datetime",
-      "adminEmail": "string",
-      "businessType": "string"
+      "id": "string",
+      "name": "string",
+      "businessType": "number",
+      "createTime": "datetime",
+      "updateTime": "datetime"
     }
 ```
 ### Update Tenant Information
-- **Endpoint**: `/api/v1/tenants/{tenantId}`
+- **Endpoint**: `/api/v1/tenants/{id}`
 - **Method**: `PUT`
 - **Description**: Updates information of a tenant.
 - **Request Body**:
 ```
   {
-    "tenantName": "string",
-    "businessType": "string"
+    "name": "string",
+    "businessType": "number"
   }
 ```
 - **Response**: 
   - **Status**: `200 OK`
-  - **Body**:
-```
-    {
-      "message": "Tenant updated successfully."
-    }
 ```
 ## User Management APIs
 
@@ -88,11 +85,10 @@ All the standard HTTP API points return the following response:
 ```
 - **Response**: 
   - **Status**: `201 Created`
-  - **Body**:
+  - **Response data object**:
 ```
     {
-      "userId": "string",
-      "message": "User registered successfully."
+      "id": "string"
     }
 ```
 ### User Login
@@ -114,12 +110,12 @@ All the standard HTTP API points return the following response:
     }
 
 ### Get User List
-- **Endpoint**: `/api/v1/tenants/{tenantId}/users`
+- **Endpoint**: `/api/v1/tenants/{id}/users`
 - **Method**: `GET`
 - **Description**: Retrieves a list of all users within a tenant.
 - **Response**: 
   - **Status**: `200 OK`
-  - **Body**:
+  - **Response data object**:
 ```
     {
       "users": [
@@ -140,7 +136,7 @@ All the standard HTTP API points return the following response:
 - **Description**: Retrieves a list of all roles defined in the system.
 - **Response**: 
   - **Status**: `200 OK`
-  - **Body**:
+  - **Response data object**:
 ```
     {
       "roles": ["role1", "role2", ...]
@@ -177,7 +173,7 @@ All the standard HTTP API points return the following response:
 ```
 - **Response**: 
   - **Status**: `200 OK`
-  - **Body**:
+  - **Response data object**:
 ```
     {
       "isValid": "boolean",
