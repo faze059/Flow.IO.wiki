@@ -68,7 +68,7 @@ For gRPC requests, the response data becomes the object being returned when the 
 ```
 - **Response**: 
   - **Status**: `200 OK`
-```
+
 ## User Management APIs
 
 ### User Registration/Creation
