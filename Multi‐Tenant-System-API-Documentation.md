@@ -5,12 +5,12 @@ This document provides an overview and detailed description of the essential API
 
 ## Response Schema
 
-All the standard REST API points return the following response:
+All the standard HTTP REST API endpoints return the following response:
 ```
 {
   "code": "number", // 0 = success, other = failed
   "message": "string", // the message that illustrates what is wrong
-  "data": "object" // the response data, null when the request is failed
+  "data": "object" // the response data. will be `null` when the request is failed, or contains extra error information.
 }
 ```
 
