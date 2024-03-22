@@ -50,9 +50,9 @@ For gRPC requests, the response data becomes the object being returned when the 
     {
       "id": "string",
       "name": "string",
-      "businessType": "number",
-      "createTime": "datetime",
-      "updateTime": "datetime"
+      "businessTypeId": "number",
+      "createdAt": "datetime",
+      "updatedAt": "datetime"
     }
 ```
 ### Update Tenant Information
@@ -63,7 +63,7 @@ For gRPC requests, the response data becomes the object being returned when the 
 ```
   {
     "name": "string",
-    "businessType": "number"
+    "businessTypeId": "number"
   }
 ```
 - **Response**: 
@@ -80,7 +80,7 @@ For gRPC requests, the response data becomes the object being returned when the 
   {
     "email": "string",
     "password": "string",
-    "tenantId": "string"
+    "tenantId": "number"
   }
 ```
 - **Response**: 
@@ -88,7 +88,7 @@ For gRPC requests, the response data becomes the object being returned when the 
   - **Response data object**:
 ```
     {
-      "id": "string"
+      "id": "number"
     }
 ```
 ### User Login
@@ -99,16 +99,28 @@ For gRPC requests, the response data becomes the object being returned when the 
 ```
   {
     "email": "string",
-    "password": "string"
+    "password": "string",
+    "tenantId": "number"
   }
 ```
 - **Response**: 
   - **Status**: `200 OK`
-  - **Body**:
+  - **Response data object**:
+```
     {
-      "token": "string"
+      "id": "number",
+      "tenantId": "number",
+      "accessToken": {
+        "token": "string",
+        "type": "string",
+        "expiresAt": "datetime"
+      },
+      "refershToken": {
+        "token": "string",
+        "expiresAt": "datetime"
+      }
     }
-
+```
 ### Get User List
 - **Endpoint**: `/api/v1/tenants/{id}/users`
 - **Method**: `GET`
@@ -154,10 +166,6 @@ For gRPC requests, the response data becomes the object being returned when the 
 ```
 - **Response**: 
   - **Status**: `200 OK`
-  - **Body**:
-    {
-      "message": "Roles assigned successfully."
-    }
 
 ## Authentication and Authorization APIs
 
@@ -171,13 +179,13 @@ For gRPC requests, the response data becomes the object being returned when the 
     "token": "string"
   }
 ```
-- **Response**: 
+- **Response** when token is valid: 
   - **Status**: `200 OK`
   - **Response data object**:
 ```
     {
-      "isValid": "boolean",
-      "userId": "string",
-      "message": "Token is valid."
+      "userId": "string"
     }
 ```
+- **Response** when token is invalid: 
+  - **Status**: `401 Unauthorized`
