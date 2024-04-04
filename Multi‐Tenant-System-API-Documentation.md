@@ -22,6 +22,7 @@ For gRPC requests, the response data becomes the object being returned when the 
 - **Endpoint**: `/api/v1/tenants`
 - **Method**: `POST`
 - **Description**: Allows a new user to register and create a new tenant.
+- **Authentication**: No authentication required.
 - **Request Body**:
 ```
   {
@@ -35,7 +36,12 @@ For gRPC requests, the response data becomes the object being returned when the 
   - **Response data object**:
 ```
     {
-      "id": "number"
+      "id": "number",
+      "adminUser": {
+         "id": "number",
+         "email": "string",
+         "password": "string"
+      }
     }
 ```
 
@@ -43,6 +49,7 @@ For gRPC requests, the response data becomes the object being returned when the 
 - **Endpoint**: `/api/v1/tenants/{id}`
 - **Method**: `GET`
 - **Description**: Provides detailed information about a specific tenant.
+- **Authentication**: No authentication required.
 - **Response**: 
   - **Status**: `200 OK`
   - **Response data object**:
@@ -57,8 +64,9 @@ For gRPC requests, the response data becomes the object being returned when the 
 ```
 ### Update Tenant Information
 - **Endpoint**: `/api/v1/tenants/{id}`
-- **Method**: `PUT`
+- **Method**: `PATCH`
 - **Description**: Updates information of a tenant.
+- **Authentication**: Permission `tenant:update` is required.
 - **Request Body**:
 ```
   {
@@ -75,10 +83,12 @@ For gRPC requests, the response data becomes the object being returned when the 
 - **Endpoint**: `/api/v1/users`
 - **Method**: `POST`
 - **Description**: Registers a new user in the system.
+- **Authentication**: No authentication required.
 - **Request Body**:
 ```
   {
     "email": "string",
+    "name": "string",
     "password": "string",
     "tenantId": "number"
   }
@@ -95,6 +105,7 @@ For gRPC requests, the response data becomes the object being returned when the 
 - **Endpoint**: `/api/v1/users/login`
 - **Method**: `POST`
 - **Description**: User login to obtain access token.
+- **Authentication**: No authentication required.
 - **Request Body**:
 ```
   {
@@ -125,20 +136,20 @@ For gRPC requests, the response data becomes the object being returned when the 
 - **Endpoint**: `/api/v1/tenants/{id}/users`
 - **Method**: `GET`
 - **Description**: Retrieves a list of all users within a tenant.
+- **Authentication**: Permission `tenant:list_users` is required.
 - **Response**: 
   - **Status**: `200 OK`
   - **Response data object**:
 ```
-    {
-      "users": [
+    [
         {
           "userId": "string",
           "email": "string",
+          "name": "string",
           ...
         },
         ...
-      ]
-    }
+    ]
 ```
 ## Permissions and Role Management APIs
 
@@ -146,18 +157,18 @@ For gRPC requests, the response data becomes the object being returned when the 
 - **Endpoint**: `/api/v1/roles`
 - **Method**: `GET`
 - **Description**: Retrieves a list of all roles defined in the system.
+- **Authentication**: No authentication required.
 - **Response**: 
   - **Status**: `200 OK`
   - **Response data object**:
 ```
-    {
-      "roles": ["role1", "role2", ...]
-    }
+    ["role1", "role2", ...]
 ```
 ### Assign Roles
 - **Endpoint**: `/api/v1/users/{userId}/roles`
 - **Method**: `POST`
 - **Description**: Assigns roles to a specific user.
+- **Authentication**: Permission `tenant:manage_users` is required.
 - **Request Body**:
 ```
   {
@@ -173,6 +184,7 @@ For gRPC requests, the response data becomes the object being returned when the 
 - **Endpoint**: `/api/v1/auth/validate`
 - **Method**: `POST`
 - **Description**: Validates a user's access token.
+- **Authentication**: No authentication required.
 - **Request Body**:
 ```
   {
